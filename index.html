@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guns N’ Roses — Página temática</title>
+  <style>
+    :root{
+      --bg:#070710;
+      --card: rgba(0,0,0,.35);
+      --border: rgba(255,255,255,.14);
+      --text:#f2f4ff;
+      --muted:#b8c0e0;
+      --accent:#ffcc66;
+      --accent2:#ff4d6d;
+      --shadow: 0 22px 70px rgba(0,0,0,.6);
+    }
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      color:var(--text);
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial,sans-serif;
+      background:
+        radial-gradient(1100px 520px at 10% 10%, rgba(255,77,109,.28), transparent 55%),
+        radial-gradient(900px 450px at 90% 20%, rgba(255,204,102,.20), transparent 55%),
+        linear-gradient(180deg, #05060b, var(--bg));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+    }
+
+    .wrap{
+      width:min(1120px, 100%);
+      border:1px solid var(--border);
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      position:relative;
+      isolation:isolate;
+    }
+
+    .bg-img{
+      position:absolute;
+      inset:0;
+      z-index:0;
+      background-image: url("https://w0.peakpx.com/wallpaper/935/264/HD-wallpaper-guns-n-roses-rock-band-group-rock-band-guns-n-roses-group-logo-background.jpg");
+      background-size: cover;
+      background-position: center;
+      filter: saturate(1.1) contrast(1.05) brightness(.75);
+      transform: scale(1.02);
+      pointer-events:none;
+    }
+
+    .bg-overlay{
+      position:absolute;
+      inset:0;
+      z-index:1;
+      background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.82));
+      pointer-events:none;
+    }
+
+    header{
+      position:relative;
+      z-index:2;
+      padding:26px;
+      border-bottom:1px solid var(--border);
+      background: rgba(0,0,0,.25);
+    }
+
+    .topbar{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(22px, 3.2vw, 40px);
+      letter-spacing:.2px;
+      line-height:1.08;
+    }
+
+    .subtitle{
+      margin:10px 0 0;
+      color:var(--muted);
+      line-height:1.6;
+      max-width:72ch;
+    }
+
+    .badge{
+      flex:0 0 auto;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,204,102,.40);
+      background: rgba(255,204,102,.12);
+      color:#ffe6b8;
+      font-weight:900;
+      font-size:13px;
+    }
+
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(255,204,102,.18);
+    }
+
+    .content{
+      position:relative;
+      z-index:2;
+      padding:18px 26px 26px;
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+    }
+
+    main{ flex: 1 1 62%; min-width: 320px; }
+    aside{ flex: 0 0 38%; min-width: 300px; }
+
+    @media (max-width: 900px){
+      .content{ flex-direction:column; }
+      aside{ width:100%; }
+    }
+
+    .panel{
+      background: var(--card);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:14px;
+      padding:18px;
+      margin-bottom:14px;
+    }
+
+    .panel h2{
+      margin:0 0 10px;
+      font-size:16px;
+      letter-spacing:.2px;
+      color:#f6f7ff;
+    }
+
+    .kicker{
+      font-weight:900;
+      font-size:12px;
+      letter-spacing:.16px;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+
+    .grid-cards{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .mini-card{
+      flex: 1 1 220px;
+      min-width: 200px;
+      padding:14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+
+    .mini-card h3{
+      margin:6px 0 6px;
+      font-size:15px;
+      font-weight:1000;
+    }
+
+    .mini-card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.5;
+      font-size:13px;
+    }
+
+    .gallery{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .img-tile{
+      flex: 1 1 160px;
+      min-width: 150px;
+      aspect-ratio: 4 / 3;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+      background: rgba(255,255,255,.03);
+      position:relative;
+    }
+
+    .img-tile img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform: scale(1.01);
+    }
+
+    .img-tile::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.55));
+      pointer-events:none;
+    }
+
+    .img-tile span{
+      position:absolute;
+      left:12px;
+      bottom:12px;
+      right:12px;
+      font-weight:1000;
+      font-size:12px;
+      text-shadow: 0 2px 12px rgba(0,0,0,.55);
+    }
+
+    .form-row{ display:flex; gap:12px; flex-wrap:wrap; margin-top:12px; }
+
+    label{ display:block; margin:10px 0 6px; color:var(--muted); font-weight:900; font-size:13px; }
+    input, textarea{
+      width:100%;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.28);
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    textarea{ resize: vertical; min-height:92px; }
+    input:focus, textarea:focus{ border-color: rgba(255,204,102,.60); }
+
+    button{
+      border:none;
+      border-radius:12px;
+      padding:12px 14px;
+      font-weight:1000;
+      cursor:pointer;
+      letter-spacing:.2px;
+      transition: transform .12s ease, filter .12s ease;
+    }
+    .primary{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#0b1220;
+      box-shadow: 0 10px 24px rgba(255,77,109,.18);
+    }
+    .ghost{
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.18);
+      font-weight:900;
+    }
+    button:hover{ transform: translateY(-1px); filter: brightness(1.03); }
+    button:active{ transform: translateY(0); }
+
+    .toast{
+      margin-top:12px;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(255,204,102,.35);
+      background: rgba(255,204,102,.10);
+      color:#ffe7bd;
+      display:none;
+      font-weight:900;
+    }
+
+    footer{
+      position:relative;
+      z-index:2;
+      padding:14px 26px 18px;
+      border-top:1px solid var(--border);
+      background: rgba(0,0,0,.25);
+      color:var(--muted);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      font-size:13px;
+    }
+
+    .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bg-img" aria-hidden="true"></div>
+    <div class="bg-overlay" aria-hidden="true"></div>
+
+    <header>
+      <div class="topbar">
+        <div>
+          <h1>Guns N’ Roses</h1>
+          <p class="subtitle">
+            Banda icónica del hard rock y el rock n’ roll.
+          </p>
+        </div>
+        <div class="badge" aria-label="Tipo de página">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Hard Rock • Leyendas</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <main>
+        <section class="panel" aria-labelledby="info">
+          <h2 id="info">Información rápida</h2>
+          <div class="grid-cards">
+            <article class="mini-card">
+              <div class="kicker">Origen</div>
+              <h3>Los Ángeles (USA)</h3>
+              <p>Su sonido mezcla rock clásico, blues y actitud callejera.</p>
+            </article>
+            <article class="mini-card">
+              <div class="kicker">Estilo</div>
+              <h3>Hard Rock / Rock n’ roll</h3>
+              <p>Riffs potentes + energía de estadio en cada tema.</p>
+            </article>
+            <article class="mini-card">
+              <div class="kicker">Impacto</div>
+              <h3>Grandes himnos</h3>
+              <p>Tenemos como la musica de Sweet Child O' Mine, Yoe're Crazy.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="galeria">
+          <h2 id="galeria">Imagenes Iconicas de La Banda</h2>
+          <div class="gallery" aria-label="Galería de fotos">
+            <figure class="img-tile">
+              <img alt="Concierto en vivo" src="https://th.bing.com/th/id/R.8b22eaa50c697c834c8b4bf574ca7ed9?rik=hX6jqUAgRTyQMg&riu=http%3a%2f%2frantery.awardspace.com%2fpictures%2fguns_n_roses_wallpaper_group.jpg&ehk=4G68E4oGPs%2faYGarSaI%2fHdRz8BUo0fYkOyROYqy1wK4%3d&risl=&pid=ImgRaw&r=0" />
+              <span></span>
+            </figure>
+            <figure class="img-tile">
+              <img alt="Guitarra y escenario" src="https://wallpapers.com/images/hd/rock-band-guns-n-roses-together-537it40esmfw2oib.jpg" />
+              <span>Riffs que marcan época</span>
+            </figure>
+            <figure class="img-tile">
+              <img alt="Luces del estadio" src="https://tse3.mm.bing.net/th/id/OIP.Bw_fDxl6MKNksJABM7K4hAHaEK?r=0&cb=thfvnextfalcon&rs=1&pid=ImgDetMain&o=7&rm=3" />
+              <span>2026</span>
+            </figure>
+            <figure class="img-tile">
+              <img alt="Multitud cantando" src="https://tse4.mm.bing.net/th/id/OIP.4XdKHQhCkpFpxgvoAH1xHQHaE8?r=0&cb=thfvnextfalcon&rs=1&pid=ImgDetMain&o=7&rm=3" />
+              <span>La gente lo hace grande</span>
+            </figure>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="media">
+          <h2 id="media">Video de YouTube</h2>
+          <p style="margin:0 0 12px; color:var(--muted); line-height:1.6;">
+            Un clásico: "Sweet Child O' Mine" con su icónico riff de guitarra.
+          </p>
+          <div class="video-wrap" style="position:relative; padding-top:56.25%; border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,.14); background: rgba(0,0,0,.25);">
+            <video 
+  src="WhatsApp Video 2026-05-31 at 2.40.19 PM.mp4" 
+  controls 
+  autoplay 
+  muted 
+  loop
+  style="position:absolute; inset:0; width:100%; height:100%; object-fit: cover;"
+>
+</video>
+          </div>
+        </section>
+      </main>
+
+      <aside>
+        <section class="panel" aria-labelledby="carta">
+          <h2 id="carta">Dinos tu tema favorito</h2>
+          <form id="fanForm">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Ej. Alex" required />
+
+            <label for="tema">Canción</label>
+            <input id="tema" name="tema" type="text" placeholder="Ej. November Rain" required />
+
+            <label for="mensaje">¿Qué te transmite?</label>
+            <textarea id="mensaje" name="mensaje" placeholder="1–3 líneas..." required></textarea>
+
+            <div class="form-row">
+              <button class="primary" type="submit">Enviar</button>
+              <button class="ghost" type="button" id="limpiar">Limpiar</button>
+            </div>
+
+            <div id="toast" class="toast" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="setlist">
+          <h2 id="setlist">Setlist</h2>
+          <div class="gallery" style="margin-top:10px;">
+            <figure class="img-tile">
+              <img alt="Setlist 1" src="https://images.impresa.pt/expresso/2025-06-03-gunsnroses_1748614414_3643964274562495371_173563341.jpg-080074f5/original" />
+              <span>Ritual de entrada</span>
+            </figure>
+            <figure class="img-tile">
+              <img alt="Setlist 2" src="https://tse2.mm.bing.net/th/id/OIP.6AgckZ4WaJf3_PSyPNgmjwHaDU?r=0&cb=thfvnextfalcon&rs=1&pid=ImgDetMain&o=7&rm=3" />
+              <span>Estribillo final</span>
+            </figure>
+          </div>
+          <ul style="margin:12px 0 0; padding-left:18px; color:var(--muted); line-height:1.8;">
+            <li><strong>Calienta:</strong> riffs directos.</li>
+            <li><strong>Eleva:</strong> balada con emoción.</li>
+            <li><strong>Cierra:</strong> himno para cantar.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <footer>
+      <div class="mono">Tema: Guns N’ Roses</div>
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('fanForm');
+    const limpiar = document.getElementById('limpiar');
+    const toast = document.getElementById('toast');
+
+    function showToast(text){
+      toast.textContent = text;
+      toast.style.display = 'block';
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.style.display = 'none', 3500);
+    }
+
+    limpiar.addEventListener('click', () => {
+      form.reset();
+      toast.style.display = 'none';
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const tema = document.getElementById('tema').value.trim();
+      showToast(`¡Gracias, ${nombre || 'fan'}! Tu tema es: ${tema}. ✅`);
+    });
+  </script>
+</body>
+</html>
